@@ -1,0 +1,17 @@
+{
+  "name": "kolesa-proto-kit",
+  "owner": {
+    "name": "eclechenza"
+  },
+  "metadata": {
+    "description": "Плагины дизайнеров Kolesa Group для сборки прототипов на компонентах ДС"
+  },
+  "plugins": [
+    {
+      "name": "proto-kit",
+      "source": "./plugins/proto-kit",
+      "description": "Собирает кликабельный прототип из Figma-флоу, переиспользуя готовые компоненты Kolesa DS",
+      "version": "0.1.0"
+    }
+  ]
+}
