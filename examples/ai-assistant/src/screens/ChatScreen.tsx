@@ -1,7 +1,8 @@
 // Экраны 6 → 6.1 → 6.2 → 9 «Диалог с ИИ» (Figma 212:23749, 230:34087, 230:34522, 232:37318)
+import * as Steppe from '../steppe' // легаси-ДС Steppe: статус-бар в макете из Steppe
 import { useEffect, useRef, useState } from 'react'
 import { Badge, Button, ChipGroup, NavBar } from '../components'
-import { AndroidStatusBar, Composer, Photos, Thinking, UserBubble } from '../local/Chat'
+import { Composer, Photos, Thinking, UserBubble } from '../local/Chat'
 import { HistoryIcon, NewChatIcon } from '../local/icons'
 import { cities, clarifyText, followUps, results } from '../data'
 
@@ -25,7 +26,7 @@ export default function ChatScreen({ question, onBack }: { question: string; onB
   return (
     <div className="ai-screen">
       <div className="ai-top">
-        <AndroidStatusBar />
+        <Steppe.StatusBar />
         {/* ★ NavBar из кита: Android, заголовок = запрос, справа «новый чат» и «история» */}
         <NavBar platform="android" title={question} left="back" onLeft={onBack} right={<><NewChatIcon onClick={onBack} /><HistoryIcon /></>} />
       </div>
@@ -60,7 +61,7 @@ export default function ChatScreen({ question, onBack }: { question: string; onB
                   <Photos hue={r.hue} />
                   <div className="ai-card__text">{r.text}</div>
                   <div className="ai-card__price"><b>{r.price}</b><span>{r.count}</span></div>
-                  {/* ⚠ В макете легаси-кнопка Steppe (не ДС) → заменена на Button из кита: Accent/Primary/M */}
+                  {/* Старая версия Button новой ДС (2862c6eb…, в манифесте в related) → Button кита: Accent/Primary/M */}
                   <Button size="m" label="Смотреть объявления" fill />
                 </div>
               ))}

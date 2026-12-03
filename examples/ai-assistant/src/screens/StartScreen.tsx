@@ -1,7 +1,8 @@
 // Экран 5 «Начало чата» (Figma 212:23036)
+import * as Steppe from '../steppe' // легаси-ДС Steppe: статус-бар в макете из Steppe
 import { useState } from 'react'
 import { ChipGroup, NavBar } from '../components'
-import { AndroidStatusBar, Composer, Mascot } from '../local/Chat'
+import { Composer, Mascot } from '../local/Chat'
 import { HistoryIcon } from '../local/icons'
 import { navTitleStart, quickPrompts } from '../data'
 
@@ -10,7 +11,7 @@ export default function StartScreen({ onAsk }: { onAsk: (q: string) => void }) {
   return (
     <div className="ai-screen">
       <div className="ai-top">
-        <AndroidStatusBar />
+        <Steppe.StatusBar />
         {/* ★ NavBar из кита: System=Android, isTitle=Title, hasLeftSlot, hasRightSlot */}
         <NavBar platform="android" title={navTitleStart} left="back" right={<HistoryIcon />} />
       </div>

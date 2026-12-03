@@ -48,6 +48,3 @@ export function Photos({ hue }: { hue: number }) {
   )
 }
 
-export function AndroidStatusBar() {
-  return <div className="ai-status"><span>12:30</span></div>
-}

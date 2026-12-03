@@ -1,8 +1,9 @@
 // Прототип «Kolesa AI — подбор авто»: сценарий «Диалог с ИИ» (экраны 5 → 6 → 6.1 → 6.2 → 9).
-// #start — начало чата, #chat — диалог; #kit — витрина компонентов кита.
+// #start — начало чата, #chat — диалог; #kit — витрина новой ДС, #kit-steppe — витрина Steppe.
 import { useEffect, useState } from 'react'
 import Showcase from './showcase/Showcase'
 import './showcase/showcase.css'
+import SteppeShowcase from './steppe/Showcase'
 import './local/chat.css'
 import StartScreen from './screens/StartScreen'
 import ChatScreen from './screens/ChatScreen'
@@ -21,6 +22,7 @@ export default function App() {
   const hash = useHash()
   const [question, setQuestion] = useState('Седан до 7 млн ₸ для семьи')
   if (hash === '#kit') return <Showcase />
+  if (hash === '#kit-steppe') return <SteppeShowcase />
   return (
     <div className="device">
       {hash.startsWith('#chat')
