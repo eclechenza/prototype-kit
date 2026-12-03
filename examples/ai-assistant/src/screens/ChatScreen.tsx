@@ -61,7 +61,7 @@ export default function ChatScreen({ question, onBack }: { question: string; onB
                   <Photos hue={r.hue} />
                   <div className="ai-card__text">{r.text}</div>
                   <div className="ai-card__price"><b>{r.price}</b><span>{r.count}</span></div>
-                  {/* Старая версия Button новой ДС (2862c6eb…, в манифесте в related) → Button кита: Accent/Primary/M */}
+                  {/* ⚠ В макете устаревший Button (2862c6eb…, deprecated) → рисуем актуальный Button M; в макете заменить */}
                   <Button size="m" label="Смотреть объявления" fill />
                 </div>
               ))}
