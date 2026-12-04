@@ -211,4 +211,7 @@ button { font: inherit; }
   .screen__statusbar { display: none; }
   .screen__top { padding-top: env(safe-area-inset-top); }
 }
-.screen__bottom { position: sticky; bottom: 0; z-index: 5; margin-top: auto; }
+.screen__bottom { position: sticky; bottom: 0; z-index: 10; margin-top: auto; flex-shrink: 0; }
+@media (max-width: 500px) {
+  .screen__bottom { padding-bottom: env(safe-area-inset-bottom); }
+}
