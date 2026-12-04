@@ -1,9 +1,15 @@
 {
   "name": "proto-kit",
+  "displayName": "Prototype Kit",
   "version": "0.21.0",
-  "description": "Прото-кит Kolesa DS: скилл «собери прототип», манифест компонентов Figma → код и кит готовых React-компонентов",
+  "description": "Prototype Kit (Kolesa DS): скилл «собери прототип», манифест компонентов Figma → код и кит готовых React-компонентов",
   "author": {
     "name": "eclechenza"
   },
-  "keywords": ["prototype", "figma", "design-system", "kolesa"]
+  "keywords": [
+    "prototype",
+    "figma",
+    "design-system",
+    "kolesa"
+  ]
 }
