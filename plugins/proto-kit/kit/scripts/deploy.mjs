@@ -21,6 +21,18 @@ import { readFileSync, existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { join, dirname, resolve, basename } from 'node:path'
 import { homedir } from 'node:os'
+import { spawnSync } from 'node:child_process'
+
+// За корпоративным прокси (Cowork, облачные сессии) встроенный fetch Node
+// не ходит через HTTPS_PROXY сам — перезапускаемся с NODE_USE_ENV_PROXY=1.
+const proxyEnv = ['HTTPS_PROXY', 'https_proxy', 'HTTP_PROXY', 'http_proxy'].some(k => process.env[k])
+if (proxyEnv && !process.env.NODE_USE_ENV_PROXY) {
+  const r = spawnSync(process.execPath, process.argv.slice(1), {
+    stdio: 'inherit',
+    env: { ...process.env, NODE_USE_ENV_PROXY: '1', NODE_NO_WARNINGS: '1' },
+  })
+  process.exit(r.status ?? 1)
+}
 
 const API = 'https://api.vercel.com'
 const cwd = process.cwd()
@@ -117,9 +129,21 @@ async function main() {
   }
   if (d.readyState !== 'READY') throw new Error(`Деплой не готов: ${d.readyState} (${dep.id})`)
 
-  // Публичная ссылка — домен проекта (production alias). Уникальный URL деплоя
-  // по умолчанию закрыт входом в Vercel, его дизайнеру не даём.
-  const aliases = (d.alias || []).filter(a => a.endsWith('.vercel.app'))
+  // Новые проекты Vercel по умолчанию закрыты входом в Vercel (ssoProtection)
+  // на всех доменах *.vercel.app. Прототип должен открываться у всех — снимаем.
+  let proj = await api(`/v9/projects/${encodeURIComponent(project)}`, opts)
+  if (proj.ssoProtection || proj.passwordProtection) {
+    await api(`/v9/projects/${encodeURIComponent(project)}`, {
+      ...opts, method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ssoProtection: null }),
+    })
+    proj = await api(`/v9/projects/${encodeURIComponent(project)}`, opts)
+  }
+
+  // Публичная ссылка — самый короткий домен проекта (production alias).
+  const aliases = [...(proj.targets?.production?.alias || []), ...(d.alias || [])]
+    .filter(a => a.endsWith('.vercel.app'))
   const alias = aliases.sort((a, b) => a.length - b.length)[0]
   const url = `https://${alias || d.url}`
   console.log(`PROTO_URL=${url}`)
