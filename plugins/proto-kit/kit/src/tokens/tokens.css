@@ -164,7 +164,7 @@ button { font: inherit; }
  * Фон вокруг экрана = фон страницы экрана, без рамки, тени и серой подложки.
  * Компьютер: экран по центру окна, в размер фрейма из макета (--device-w × --device-h).
  * Телефон (≤ 500 px): экран на всё окно, без отступов.
- * Прокручивается сам .device: шапка с классом .screen__top липнет к верху,
+ * Прокручивается сам .device: шапка со статус-баром (.screen__top) всегда закреплена у верхней границы,
  * нижняя панель (.screen__bottom: BottomAppBar, кнопка CTA) — к низу окна.
  */
 :root {
@@ -203,5 +203,12 @@ button { font: inherit; }
 
 /* Раскладка экрана внутри .device */
 .screen { min-height: 100%; display: flex; flex-direction: column; }
-.screen__top { position: sticky; top: 0; z-index: 5; }
+.screen__top { position: sticky; top: 0; z-index: 10; flex-shrink: 0; background: var(--page-bg); }
+/* Статус-бар из макета: на компьютере рисуется, на телефоне вместо него настоящий системный
+   (оставляем только отступ под вырез экрана). */
+.screen__statusbar { flex-shrink: 0; }
+@media (max-width: 500px) {
+  .screen__statusbar { display: none; }
+  .screen__top { padding-top: env(safe-area-inset-top); }
+}
 .screen__bottom { position: sticky; bottom: 0; z-index: 5; margin-top: auto; }
