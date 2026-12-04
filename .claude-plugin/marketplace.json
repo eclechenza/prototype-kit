@@ -11,8 +11,7 @@
       "name": "proto-kit",
       "displayName": "Prototype Kit",
       "source": "./plugins/proto-kit",
-      "description": "Собирает кликабельный прототип из Figma-флоу, переиспользуя готовые компоненты Kolesa DS",
-      "version": "0.27.0"
+      "description": "Собирает кликабельный прототип из Figma-флоу, переиспользуя готовые компоненты Kolesa DS"
     }
   ]
 }
