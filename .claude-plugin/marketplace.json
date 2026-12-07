@@ -4,7 +4,7 @@
     "name": "eclechenza"
   },
   "metadata": {
-    "description": "Плагины дизайнеров Kolesa Group для сборки прототипов на компонентах ДС"
+    "description": "Плагины дизайнеров Kolesa Group: прототипы на компонентах ДС и UX-тексты"
   },
   "plugins": [
     {
@@ -12,6 +12,12 @@
       "displayName": "Prototype Kit",
       "source": "./plugins/proto-kit",
       "description": "Собирает кликабельный прототип из Figma-флоу, переиспользуя готовые компоненты Kolesa DS"
+    },
+    {
+      "name": "pomogayka",
+      "displayName": "Помогайка",
+      "source": "./plugins/pomogayka",
+      "description": "UX-редактор: тексты интерфейса, пуши, ЛС, экраны ошибок, перевод на казахский по редполитике Kolesa Group"
     }
   ]
 }

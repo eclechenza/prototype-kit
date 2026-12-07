@@ -12,6 +12,11 @@
 /plugin install proto-kit@kolesa-prototype-kit
 ```
 
+**Помогайка** (UX-редактор для текстов интерфейса) ставится из того же маркетплейса отдельно: Customize → Plugins → маркетплейс `kolesa-prototype-kit` → **Помогайка** → Установить. Или в Claude Code:
+```
+/plugin install pomogayka@kolesa-prototype-kit
+```
+
 ### 2. Обновлять
 Приложение само не проверяет новые версии, пока у маркетплейса выключено автообновление (по умолчанию оно выключено). Поэтому кнопка «Обновить» у плагина неактивна, пока приложение не перечитает маркетплейс.
 
@@ -82,6 +87,7 @@ Claude найдёт экраны в библиотеке «🏛 Templates 2.0» 
 
 ```
 .claude-plugin/marketplace.json        каталог плагинов (через него подключают и обновляют)
+plugins/pomogayka/                     плагин «Помогайка» (UX-редактор): skills/pomogayka/SKILL.md + references/ (редполитика RU/KZ, форматы, правила Figma-плагина)
 plugins/proto-kit/
   .claude-plugin/plugin.json           описание плагина и версия
   skills/build-prototype/SKILL.md      скилл «собери прототип» (черновик)
