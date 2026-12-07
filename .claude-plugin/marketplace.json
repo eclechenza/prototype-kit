@@ -4,14 +4,14 @@
     "name": "eclechenza"
   },
   "metadata": {
-    "description": "Устарел: Prototype Kit переехал в kolesa-designers/Plugins"
+    "description": "Устарел: Prototype Kit переехал в kolesa-designers/Plugins как Kolesa Design Buddy"
   },
   "plugins": [
     {
       "name": "proto-kit",
       "displayName": "Prototype Kit",
       "source": "./plugins/proto-kit",
-      "description": "ПЕРЕЕХАЛ в kolesa-designers/Plugins — ставь proto-kit@kolesa-designers. Собирает кликабельный прототип из Figma-флоу, переиспользуя готовые компоненты Kolesa DS"
+      "description": "ПЕРЕЕХАЛ: теперь Kolesa Design Buddy в kolesa-designers/Plugins (kolesa-design-buddy@kolesa-designers). Собирает кликабельный прототип из Figma-флоу, переиспользуя готовые компоненты Kolesa DS"
     }
   ]
 }

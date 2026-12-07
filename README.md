@@ -2,7 +2,7 @@
 
 Плагин Claude Code для дизайнеров: собирает кликабельный прототип из Figma-флоу, **переиспользуя готовые компоненты дизайн-системы**, а не верстая их каждый раз заново.
 
-> **Плагин переехал.** Prototype Kit теперь живёт в общем маркетплейсе дизайнеров Kolesa Group — [kolesa-designers/Plugins](https://github.com/kolesa-designers/Plugins) (папка `plugins/proto-kit`). Этот репозиторий больше не обновляется: новые версии выходят только там.
+> **Плагин переехал и переименован.** Prototype Kit теперь называется **Kolesa Design Buddy** и живёт в общем маркетплейсе дизайнеров Kolesa Group — [kolesa-designers/Plugins](https://github.com/kolesa-designers/Plugins) (папка `plugins/kolesa-design-buddy`). Этот репозиторий больше не обновляется: новые версии выходят только там.
 
 ## Как перейти на новый маркетплейс (один раз)
 
@@ -10,7 +10,7 @@
 1. Customize → Plugins → у маркетплейса `kolesa-prototype-kit` нажми «⋯» → удалить (вместе с ним уйдёт старый Prototype Kit).
 2. Перезапусти приложение.
 3. Customize → Plugins → Add marketplace → `kolesa-designers/Plugins`.
-4. В маркетплейсе `kolesa-designers` открой **Prototype Kit** → «Установить» и включи у маркетплейса автообновление.
+4. В маркетплейсе `kolesa-designers` открой **Kolesa Design Buddy** → «Установить» и включи у маркетплейса автообновление.
 5. Начни новый чат или сессию.
 
 **Или в Терминале** (Claude Code CLI):
@@ -18,11 +18,11 @@
 claude plugin uninstall proto-kit@kolesa-prototype-kit
 claude plugin marketplace remove kolesa-prototype-kit
 claude plugin marketplace add kolesa-designers/Plugins
-claude plugin install proto-kit@kolesa-designers
+claude plugin install kolesa-design-buddy@kolesa-designers
 ```
-Затем перезапусти приложение. Прототипы и файл `.proto-kit-vercel.json` в твоей рабочей папке трогать не нужно.
+Затем перезапусти приложение. Прототипы и файл `.proto-kit-vercel.json` в твоей рабочей папке трогать не нужно, они работают и с новым плагином.
 
-Актуальная инструкция — в [README плагина](https://github.com/kolesa-designers/Plugins/tree/main/plugins/proto-kit). Ниже — архивная версия этого README.
+Актуальная инструкция — в [README плагина](https://github.com/kolesa-designers/Plugins/tree/main/plugins/kolesa-design-buddy). Ниже — архивная версия этого README.
 
 ---
 
